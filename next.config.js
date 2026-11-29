@@ -15,6 +15,9 @@ const nextConfig = {
     images,
     env,
     reactStrictMode: true,
+    experimental: {
+        agentUpgrade: 'security',
+    },
     compiler: {
         styledComponents: true,
     },
