@@ -12,7 +12,7 @@ This Next.js 16 / React 19 application exports ten Firebase sites; nine `SiteKey
 
 ## Build, Test, and Development Commands
 
-Use Node 24 (`nvm use`) and the pinned pnpm version.
+Use Node 26 (`nvm use`) and the pinned pnpm version.
 
 - `pnpm install`: install dependencies.
 - `pnpm dev`: start local development.
