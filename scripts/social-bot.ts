@@ -18,7 +18,7 @@ import {
 import slugify from '../src/utils/slugify';
 
 const URL = 'https://bettercallsal.';
-const IMAGE_URL = 'https://storage.googleapis.com/bcs-assets/images/';
+const IMAGE_URL = 'https://cdn.typedefinc.com/bcs/images/';
 
 const segMap: Record<SiteKey, string> = {
     biz: 'video',

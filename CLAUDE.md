@@ -113,7 +113,7 @@ areas are split in two — `server-list`/`client-list`, `server-nav`/`client-nav
   and passed into `Providers` as `defaultContent`.
 - **Every other site's** content is fetched at runtime by `providers/sites.tsx` from
   `${config.contentUrl}/content-{site}.json` — a _versioned_ GCS path
-  (`https://storage.googleapis.com/bcs-assets/content/v8`), cached in `contentMap` after first load.
+  (`https://cdn.typedefinc.com/bcs/content/v8`), cached in `contentMap` after first load.
 
 So editing `content/content-art.json` only affects a build whose `selectedSite` is `art`. For every
 other site to see it, the JSON has to be uploaded to the GCS content bucket. Bumping the content
@@ -142,7 +142,7 @@ rather than importing the 9-key one from `src/types`.
 ### Assets are all on GCS
 
 `image-loader.js` is a custom `next/image` loader that rewrites **every** src to
-`https://storage.googleapis.com/bcs-assets{dir}/{name}.webp`, forcing `.webp` for everything except
+`https://cdn.typedefinc.com/bcs{dir}/{name}.webp`, forcing `.webp` for everything except
 `.webm` and `.gif`. `public/{images,audio,fonts,videos,unity,content}` are gitignored — only
 `robots.txt` and `public/scripts/` (html-to-image, textfit) are tracked.
 
