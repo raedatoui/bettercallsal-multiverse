@@ -28,10 +28,11 @@ pnpm clean          # rm -rf out dist
 ./deploy.sh --dry-run  # build every site into dist/, deploy nothing
 ```
 
-Content-pipeline scripts are ts-node and **require the commonjs override**:
+Content-pipeline scripts run with tsx (ts-node can't load TypeScript 7, which has no `typescript` JS API). tsx doesn't
+type-check; `tsc --noEmit` covers `scripts/`:
 
 ```bash
-TS_NODE_COMPILER_OPTIONS='{"module":"commonjs"}' pnpm ts-node scripts/<script>.ts
+pnpm tsx scripts/<script>.ts
 ```
 
 There is no test suite.

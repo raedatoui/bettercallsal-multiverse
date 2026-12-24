@@ -22,7 +22,7 @@ Use Node 26 (`nvm use`) and the pinned pnpm version.
 - `pnpm clean`: remove `out/` and `dist/`, retaining `.next/`.
 - `./deploy.sh biz wtf`: build and deploy selected targets; no arguments deploys all ten. `--dry-run` builds without deploying.
 
-Run content scripts with `TS_NODE_COMPILER_OPTIONS='{"module":"commonjs"}' pnpm ts-node scripts/<script>.ts`.
+Run content scripts with `pnpm tsx scripts/<script>.ts`.
 
 ## Architecture & Configuration
 
