@@ -114,7 +114,7 @@ areas are split in two — `server-list`/`client-list`, `server-nav`/`client-nav
   and passed into `Providers` as `defaultContent`.
 - **Every other site's** content is fetched at runtime by `providers/sites.tsx` from
   `${config.contentUrl}/content-{site}.json` — a _versioned_ GCS path
-  (`https://cdn.typedefinc.com/bcs/content/v8`), cached in `contentMap` after first load.
+  (`https://cdn.typedefinc.com/bcs/content/v10`), cached in `contentMap` after first load.
 
 So editing `content/content-art.json` only affects a build whose `selectedSite` is `art`. For every
 other site to see it, the JSON has to be uploaded to the GCS content bucket. Bumping the content
