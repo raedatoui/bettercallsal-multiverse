@@ -35,6 +35,9 @@ type-check; `tsc --noEmit` covers `scripts/`:
 pnpm tsx scripts/<script>.ts
 ```
 
+`crawl.mts` must stay an ES module: crawlee 4 is ESM-only, and when tsx loads it from a CommonJS script, its
+dependencies lose `import.meta.resolve` and the crawl fails at startup.
+
 There is no test suite.
 
 ## Architecture
@@ -133,7 +136,7 @@ before any of the parse scripts will run.
 | `parse-content.ts`   | `content-biz.csv`                     | `content/content-biz.json`                         |
 | `parse-structure.ts` | `site-structure.csv`, `nav-{key}.csv` | `content/sites.json` (see gotcha)                  |
 | `wtf-generator.ts`   | `content/sites.next.json`             | `content/sites.next.json`, with the `wtf` entry    |
-| `crawl.ts`           | the live sites (Playwright/crawlee)   | crawl dataset                                      |
+| `crawl.mts`          | the live sites (Playwright/crawlee)   | crawl dataset                                      |
 | `social-bot.ts`      | content JSON + mariadb                | social posts                                       |
 
 `wtf` is **procedurally generated** by mixing headers/footers/navs from the real sites — it isn't
