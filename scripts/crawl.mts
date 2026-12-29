@@ -1,48 +1,51 @@
-import { Dataset, PlaywrightCrawler } from 'crawlee';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
 
-// PlaywrightCrawler crawls the web using a headless
-// browser controlled by the Playwright library.
-const crawler = new PlaywrightCrawler({
-    // Use the requestHandler to process each of the crawled pages.
-    async requestHandler({ request, page, enqueueLinks, log }) {
-        const fittedNav = page.locator('.textFitted');
-        page.waitForTimeout(1000);
-        const nodes = await fittedNav.all();
-        log.info(nodes.length.toString());
-        const title = await page.title();
-        log.info(`Title of ${request.loadedUrl} is '${title}'`);
+const startUrls = [
+    'https://bettercallsal.biz',
+    'https://bettercallsal.rocks',
+    'https://bettercallsal.fit',
+    'https://bettercallsal.art',
+    'https://bettercallsal.games',
+    'https://bettercallsal.construction',
+    'https://bettercallsal.gallery',
+    'https://bettercallsal.fans',
+];
 
-        // Save results as JSON to ./storage/datasets/default
-        await Dataset.pushData({ title, url: request.loadedUrl });
-
-        // Extract links from the current page
-        // and add them to the crawling queue.
-        await enqueueLinks();
-    },
-    // Uncomment this option to see the browser window.
-    headless: true,
-});
-
-// Add first URL to the queue and start the crawl.
 const run = async () => {
-    await crawler.run([
-        'https://bettercallsal.biz',
-        'https://bettercallsal.rocks',
-        'https://bettercallsal.fit',
-        'https://bettercallsal.art',
-        'https://bettercallsal.games',
-        'https://bettercallsal.construction',
-        'https://bettercallsal.gallery',
-        'https://bettercallsal.fans',
-    ]);
+    const browser = await chromium.launch();
+    const page = await browser.newPage();
+    // A Set also visits entries added while it is being iterated, so it doubles as the crawl queue.
+    const queue = new Set(startUrls.map((url) => new URL(url).href));
+    const results: { title: string; url: string }[] = [];
+
+    for (const url of queue) {
+        try {
+            await page.goto(url);
+            const loadedUrl = new URL(page.url());
+            await page.waitForTimeout(1000);
+            console.log(await page.locator('.textFitted').count());
+            const title = await page.title();
+            console.log(`Title of ${loadedUrl.href} is '${title}'`);
+            results.push({ title, url: loadedUrl.href });
+
+            // Queue the links that stay on the same host.
+            const hrefs = await page.locator('a[href]').evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href') ?? ''));
+            for (const href of hrefs) {
+                if (!URL.canParse(href, loadedUrl)) continue;
+                const link = new URL(href, loadedUrl);
+                link.hash = '';
+                if (link.hostname === loadedUrl.hostname) queue.add(link.href);
+            }
+        } catch (err) {
+            console.error(`Failed to crawl ${url}`, err);
+            process.exitCode = 1;
+        }
+    }
+
+    await browser.close();
+    await mkdir('storage', { recursive: true });
+    await writeFile('storage/crawl.json', JSON.stringify(results, null, 4));
 };
 
-run()
-    .then(() => {
-        process.exit();
-    })
-    .catch((err) => {
-        console.log(err);
-        console.log(JSON.stringify(err));
-        process.exit();
-    });
+await run();
