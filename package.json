@@ -15,7 +15,7 @@
     },
     "dependencies": {
         "@emotion/is-prop-valid": "^1.4.0",
-        "@faker-js/faker": "^8.0.2",
+        "@faker-js/faker": "^10.6.0",
         "axios": "^1.23.0",
         "crawlee": "^3.5.2",
         "gsap": "^3.12.2",
