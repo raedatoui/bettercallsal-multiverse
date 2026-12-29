@@ -1,7 +1,6 @@
 'use client';
 
 import { type SiteKey, SiteKeyValidator, type SiteMap } from '@/types';
-import useFetchData from './fetch';
 import useInterval from './interval';
 import useWindowSize from './resize';
 import shuffleList from './shuffle-list';
@@ -18,7 +17,7 @@ export {
     loadAnimation,
     wtfLoadAnimation,
 } from './gsap';
-export { shuffleList, slugify, useFetchData, useInterval, useTimeout, useWindowSize };
+export { shuffleList, slugify, useInterval, useTimeout, useWindowSize };
 
 const picker = <T>(l: T[]): T => l[Math.floor(Math.random() * l.length)];
 

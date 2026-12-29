@@ -1,6 +1,5 @@
 'use client';
 
-import axios from 'axios';
 import type React from 'react';
 import { createContext, type FC, useCallback, useContext, useMemo, useState } from 'react';
 import { z } from 'zod';
@@ -49,7 +48,9 @@ interface ProviderProps {
 const fetchData = async (siteKey: SiteKey): Promise<(BaseContentItem | GameContentItem)[]> => {
     const list: (BaseContentItem | GameContentItem)[] = [];
     try {
-        const { data: response } = await axios.get(`${config.contentUrl}/content-${siteKey}.json`);
+        const res = await fetch(`${config.contentUrl}/content-${siteKey}.json`);
+        if (!res.ok) throw new Error(`content-${siteKey}.json: ${res.status}`);
+        const response = await res.json();
 
         const items = z.array(z.unknown()).parse(response.items);
         const siteSchema = z.object({
