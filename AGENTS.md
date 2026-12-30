@@ -19,6 +19,8 @@ Use Node 26 (`nvm use`) and the pinned pnpm version.
 - `pnpm build` / `pnpm static`: export into `out/`.
 - `pnpm lint`: Biome lint; `pnpm format`: rewrite formatting.
 - `pnpm check`: rewrite formatting, lint fixes, and imports.
+- `pnpm verify`: lint, types and unit tests (`test/`). `./deploy.sh` runs it first.
+- `pnpm stack:test`: browser tests (`e2e/`) against the real build in Docker; needs `~/play/typedef-codes`.
 - `pnpm clean`: remove `out/` and `dist/`, retaining `.next/`.
 - `./deploy.sh biz wtf`: build and deploy selected targets; no arguments deploys all ten. `--dry-run` builds without deploying.
 
@@ -40,7 +42,7 @@ Use four spaces, single quotes, semicolons, ES5 trailing commas, and Biome's 150
 
 ## Testing Guidelines
 
-No automated test suite, test command, or coverage requirement exists. Playwright supports crawling. Run verification only when explicitly requested; report checks performed or skipped.
+New behaviour in `src/lib`, `src/utils` or `src/providers`, and changes to `content/` or the deploy targets, come with a unit test in `test/`. There is no coverage requirement. The `playwright` dependency is for crawling; the browser tests bring their own. Run verification only when explicitly requested; report checks performed or skipped.
 
 ## Commit & Pull Request Guidelines
 

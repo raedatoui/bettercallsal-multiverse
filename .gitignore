@@ -112,3 +112,6 @@ public/videos/
 public/unity/
 public/content/
 .idea
+
+# pnpm stack:test
+/test-results/

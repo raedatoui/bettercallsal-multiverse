@@ -35,7 +35,10 @@ type-check; `tsc --noEmit` covers `scripts/`:
 pnpm tsx scripts/<script>.ts
 ```
 
-There is no test suite.
+Tests: `pnpm verify` runs lint, types and the unit tests, and `./deploy.sh` runs it before it builds anything.
+
+- `test/` (Vitest, `pnpm test`): the content files and navigation of every site, the ten deploy targets, site switching, hooks and utilities. After changing `content/`, run it: nothing else validates those files before a deploy.
+- `e2e/` (Playwright, `pnpm stack:test`): the default site's real build in Docker. Needs `~/play/typedef-codes`, which has the shared Docker setup.
 
 ## Architecture
 

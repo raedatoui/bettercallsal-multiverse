@@ -11,7 +11,11 @@
         "lint": "biome lint",
         "format": "biome format --write",
         "check": "biome check --write",
-        "clean": "rm -rf out dist"
+        "clean": "rm -rf out dist",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "verify": "pnpm lint && pnpm typecheck && pnpm test",
+        "stack:test": "bash ~/play/typedef-codes/docker/site/test.sh"
     },
     "dependencies": {
         "@emotion/is-prop-valid": "^1.4.0",
@@ -32,6 +36,9 @@
     },
     "devDependencies": {
         "@biomejs/biome": "^2.5.8",
+        "@playwright/test": "1.66.1",
+        "@testing-library/dom": "10.4.2",
+        "@testing-library/react": "16.3.3",
         "@types/lodash": "^4.14.194",
         "@types/node": "^26.6.11",
         "@types/papaparse": "5.3.7",
@@ -40,8 +47,10 @@
         "@types/three": "^0.154.0",
         "@types/uuid4": "^2.0.1",
         "file-loader": "^6.2.0",
+        "jsdom": "31.3.0",
         "tsx": "^4.23.16",
         "typescript": "^7.1.2",
-        "url-loader": "^4.1.1"
+        "url-loader": "^4.1.1",
+        "vitest": "5.1.2"
     }
 }

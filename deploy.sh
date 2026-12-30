@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Builds each site into dist/<site> and ships them all in a single `firebase deploy`.
-# Every site is a hosting target of one Firebase project; firebase.json and .firebaserc
+# `pnpm verify` runs first. Every site is a hosting target of one Firebase project; firebase.json and .firebaserc
 # in this repo hold the mapping, so there is nothing to keep in sync outside the tree.
 #
 #   ./deploy.sh            build and deploy all ten sites
@@ -61,6 +61,9 @@ for site in "$@"; do
         exit 1
     fi
 done
+
+# Lint, types and unit tests come first: a failure stops here, before anything is built or shipped.
+pnpm verify
 
 for site in "$@"; do
     # `fans` is a deploy target, not a SiteKey — it builds from biz.
